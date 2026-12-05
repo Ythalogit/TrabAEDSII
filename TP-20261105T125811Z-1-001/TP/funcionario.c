@@ -22,28 +22,23 @@ void imprime_funcionario(TFunc *funcionario){
 }
 
 void salva_funcionario(TFunc *func, FILE *out) {
-    fwrite(&func->cod, sizeof(int), 1, out);
-    //func→nome ao invés de &func→nome, pois string já é ponteiro
-    fwrite(func->nome, sizeof(char),sizeof(func->nome), out);
-    fwrite(func->cpf, sizeof(char),sizeof(func->cpf), out);
-    fwrite(func->data_nascimento, sizeof(char),sizeof(func->data_nascimento), out);
+  fwrite(&func->cod, sizeof(int), 1, out);
+    fwrite(func->nome, sizeof(char), sizeof(func->nome), out);
+    fwrite(func->cpf, sizeof(char), sizeof(func->cpf), out);
+    fwrite(func->data_nascimento, sizeof(char), sizeof(func->data_nascimento), out);
     fwrite(&func->salario, sizeof(double), 1, out);
     fflush(out);
 }
 
 TFunc *le_funcionario(FILE *in) {
     TFunc *func = (TFunc *) malloc(sizeof(TFunc));
-    int result =fread(&func->cod, sizeof(int), 1, in);
-   // printf("result %d func->cod %d \n" , result, func->cod);
-    if (0 >= result) {
+    if (func == NULL) return NULL;
+    
+    // Lê o bloco inteiro de uma vez
+    if (fread(func, sizeof(TFunc), 1, in) < 1) {
         free(func);
         return NULL;
     }
-    fread(func->nome, sizeof(char), sizeof(func->nome), in);
-    fread(func->cpf, sizeof(char), sizeof(func->cpf), in);
-    fread(func->data_nascimento, sizeof(char), sizeof(func->data_nascimento), in);
-    fread(&func->salario, sizeof(double), 1, in);
-
     return func;
 
 }

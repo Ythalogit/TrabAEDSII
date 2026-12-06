@@ -13,6 +13,7 @@
 #include "intercalacao.h"
 #include "arvore_binaria.h"
 #include "manipulacao_arquivos.h"
+#include "arvore_bp.h"
 
 int menu(){
     int op;
@@ -40,7 +41,6 @@ int menu(){
     scanf("%d", &op);
 
     return op;
-
 }
 
 int main(){
@@ -287,12 +287,11 @@ int main(){
                     }
                 }else printf("Base de dados inexistente para ser ordenada, crie utilizando a opção 1 do menu!!!\n");
                 break;
-            case (12):
-                printf("Método a ser implementado na parte II do trabalho.\n");
-                if(crioubase==1){
-                    ;//criar_arvore_B+();
-                }else printf("Base de dados inexistente para ser ordenada, crie utilizando a opção 1 do menu!!!\n");
-                break;
+                case (12):
+                  if(crioubase==1){
+                 criar_arvore_bp(arq, nFunc);
+                 }else printf("Base de dados inexistente para criar a Árvore B+, crie utilizando a opção 1 do menu!!!\n");
+                 break;
             default:
                 printf("\nOpção inválida!");
         }
